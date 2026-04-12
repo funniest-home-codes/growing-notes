@@ -13,3 +13,8 @@ replit.nix
 # oh-my-claudecode runtime state (local, ephemeral)
 .omc/
 
+# Auto-sync launchd 스크립트 로그 (Phase 8)
+.auto-sync.log
+.auto-sync.out.log
+.auto-sync.err.log
+
