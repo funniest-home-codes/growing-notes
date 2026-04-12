@@ -79,14 +79,14 @@ body.sidebar-collapsed .left.sidebar {
   pointer-events: none;
 }
 
-/* 사이드바 접힘 시 콘텐츠 영역 확장 */
-body.sidebar-collapsed .center {
-  max-width: 100%;
-  transition: max-width 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+/* 사이드바 접힘 시: Grid 컬럼 제거 + 중앙 패딩으로 좌우 동일 여백 */
+body.sidebar-collapsed #quartz-body {
+  grid-template-columns: 0 1fr 0 !important;
 }
 
-body:not(.sidebar-collapsed) .center {
-  transition: max-width 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+body.sidebar-collapsed .center {
+  padding-left: 8vw !important;
+  padding-right: 8vw !important;
 }
 
 @media (max-width: 800px) {
@@ -97,40 +97,53 @@ body:not(.sidebar-collapsed) .center {
 `
 
 SidebarToggle.afterDOMLoaded = `
-  // 기존 버튼이 있으면 제거 (SPA 네비게이션 대응)
-  document.querySelectorAll('.sidebar-toggle-btn').forEach(el => el.remove())
-
-  // 사이드바 실제 너비 측정 → CSS 변수로 등록
-  const sidebar = document.querySelector('.left.sidebar')
-  if (sidebar) {
-    const width = sidebar.getBoundingClientRect().width
-    document.documentElement.style.setProperty('--sidebar-width', width + 'px')
-  }
-
-  const btn = document.createElement('button')
-  btn.className = 'sidebar-toggle-btn'
-  btn.title = '사이드바 접기/펼치기'
-
   const sidebarIcon = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/><rect class="sidebar-icon-panel" x="3" y="3" width="6" height="18" rx="3"/></svg>'
 
-  function updateBtn() {
+  function measureSidebar() {
+    const sidebar = document.querySelector('.left.sidebar')
+    if (sidebar) {
+      const collapsed = document.body.classList.contains('sidebar-collapsed')
+      if (collapsed) document.body.classList.remove('sidebar-collapsed')
+      const width = sidebar.getBoundingClientRect().width
+      document.documentElement.style.setProperty('--sidebar-width', width + 'px')
+      if (collapsed) document.body.classList.add('sidebar-collapsed')
+    }
+  }
+
+  function restoreState() {
+    if (localStorage.getItem('sidebar-collapsed') === 'true') {
+      document.body.classList.add('sidebar-collapsed')
+    }
+  }
+
+  function ensureButton() {
+    if (document.querySelector('.sidebar-toggle-btn')) return
+
+    const btn = document.createElement('button')
+    btn.className = 'sidebar-toggle-btn'
+    btn.title = '사이드바 접기/펼치기'
     btn.innerHTML = sidebarIcon
+
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle('sidebar-collapsed')
+      const collapsed = document.body.classList.contains('sidebar-collapsed')
+      localStorage.setItem('sidebar-collapsed', String(collapsed))
+    })
+
+    document.body.appendChild(btn)
   }
 
-  btn.addEventListener('click', () => {
-    document.body.classList.toggle('sidebar-collapsed')
-    const collapsed = document.body.classList.contains('sidebar-collapsed')
-    localStorage.setItem('sidebar-collapsed', String(collapsed))
-    updateBtn()
+  // 초기 실행
+  measureSidebar()
+  restoreState()
+  ensureButton()
+
+  // SPA 네비게이션 후에도 버튼·상태 유지
+  document.addEventListener('nav', () => {
+    restoreState()
+    measureSidebar()
+    ensureButton()
   })
-
-  // 이전 세션의 상태 복원
-  if (localStorage.getItem('sidebar-collapsed') === 'true') {
-    document.body.classList.add('sidebar-collapsed')
-  }
-
-  updateBtn()
-  document.body.appendChild(btn)
 `
 
 export default (() => SidebarToggle) satisfies QuartzComponentConstructor
