@@ -5,7 +5,7 @@ import * as Component from "./quartz/components"
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [],
+  afterBody: [Component.SidebarToggle()],
   footer: Component.Footer({
     links: {
       GitHub: "https://github.com/funniest-home-codes/growing-notes",
@@ -27,6 +27,7 @@ export const defaultContentPageLayout: PageLayout = {
   left: [
     Component.PageTitle(),
     Component.MobileOnly(Component.Spacer()),
+    Component.Graph(),
     Component.Flex({
       components: [
         {
@@ -37,9 +38,8 @@ export const defaultContentPageLayout: PageLayout = {
         { Component: Component.ReaderMode() },
       ],
     }),
-    Component.Explorer(),
-    Component.Graph(),
     Component.DesktopOnly(Component.TableOfContents()),
+    Component.Explorer(),
     Component.Backlinks(),
   ],
   right: [],
