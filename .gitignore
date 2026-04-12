@@ -9,3 +9,7 @@ tsconfig.tsbuildinfo
 private/
 .replit
 replit.nix
+
+# oh-my-claudecode runtime state (local, ephemeral)
+.omc/
+
