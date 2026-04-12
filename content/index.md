@@ -5,7 +5,7 @@ date: 2026-04-12
 
 > 자라는 노트 — 완성된 글이 아니라 계속 가꾸는 지식 정원
 
-## 이 공간에 대해서
+## 이 공간
 
 DevOps·Kubernetes·홈랩 운영을 배우며 남기는 기록입니다. Obsidian 볼트에서 자라난 노트들이 [Quartz](https://quartz.jzhao.xyz/)를 거쳐 이곳에 발행됩니다.
 
