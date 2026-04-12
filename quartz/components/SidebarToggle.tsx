@@ -79,14 +79,16 @@ body.sidebar-collapsed .left.sidebar {
   pointer-events: none;
 }
 
-/* 사이드바 접힘 시: Grid 컬럼 제거 + 중앙 패딩으로 좌우 동일 여백 */
-body.sidebar-collapsed #quartz-body {
-  grid-template-columns: 0 1fr 0 !important;
+/* 사이드바 접힘 시: 좌우 대칭 여백 */
+body.sidebar-collapsed .page {
+  max-width: 100% !important;
 }
 
-body.sidebar-collapsed .center {
+body.sidebar-collapsed #quartz-body {
+  grid-template-columns: 0 1fr 0 !important;
   padding-left: 8vw !important;
   padding-right: 8vw !important;
+  box-sizing: border-box !important;
 }
 
 @media (max-width: 800px) {
