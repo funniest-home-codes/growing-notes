@@ -1,10 +1,13 @@
 @use "./base.scss";
+@use "./variables.scss" as *;
 
 // ============================================
 // Growing Notes 커스텀 스타일
 // ============================================
 
-// 그래프 뷰 (기본 크기 유지, 검색 위에 배치)
+// --------------------------------------------
+// 1. 레이아웃
+// --------------------------------------------
 
 // 사이드바 각 섹션 간격 조정
 .left .sidebar-container {
@@ -17,4 +20,142 @@
 // - 최대 1100px (너무 넓으면 가독성 저하 방지)
 .center {
   max-width: clamp(600px, 60vw, 1100px);
+}
+
+// --------------------------------------------
+// 2. 타이포그래피 (한글 가독성 중심)
+// --------------------------------------------
+
+body {
+  // 한글 본문 가독성: 자간 살짝 좁히고 word-break 조정
+  letter-spacing: -0.005em;
+  word-break: keep-all;       // 한글 단어 중간 줄바꿈 방지
+  overflow-wrap: break-word;
+}
+
+article {
+  // 본문 줄간격을 한글에 맞게 여유롭게
+  p, li {
+    line-height: 1.85;
+  }
+
+  // 단락 간 호흡
+  p {
+    margin: 0.9rem 0;
+  }
+
+  // 리스트 아이템 사이 여백
+  ul, ol {
+    li + li {
+      margin-top: 0.35rem;
+    }
+  }
+}
+
+// 제목 위계: 자간 살짝 좁히고 굵기·간격을 명확히
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+h1 {
+  font-weight: 700;
+}
+
+h2 {
+  font-weight: 600;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--lightgray);
+}
+
+h3 {
+  font-weight: 600;
+}
+
+// --------------------------------------------
+// 3. 링크·인라인 요소 다듬기
+// --------------------------------------------
+
+// 외부 링크: 호버 시 밑줄이 자연스럽게 등장
+a:not(.internal):not(.tag-link):not(.footnote-ref) {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.25s ease, color 0.2s ease;
+
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+// 인라인 코드: 배경 살짝 낮추고 액센트 컬러 채택
+code {
+  background: color-mix(in srgb, var(--secondary) 10%, transparent);
+  color: var(--dark);
+  padding: 0.08rem 0.35rem;
+  font-size: 0.88em;
+  border-radius: 4px;
+}
+
+// 코드블록은 인라인 룰 영향 받지 않게 복원
+pre code {
+  background: none;
+  padding: 0;
+}
+
+// --------------------------------------------
+// 4. 블록 요소: 인용/표/구분선
+// --------------------------------------------
+
+blockquote {
+  background: color-mix(in srgb, var(--secondary) 4%, transparent);
+  border-left-width: 3px;
+  padding: 0.6rem 1rem;
+  border-radius: 0 6px 6px 0;
+
+  p {
+    margin: 0.4rem 0;
+  }
+}
+
+// 표: 헤더 강조, 테두리 깔끔하게
+.table-container > table {
+  th {
+    font-weight: 600;
+    color: var(--dark);
+    border-bottom-width: 2px;
+    border-bottom-color: var(--secondary);
+  }
+}
+
+// 구분선: 살짝 그라데이션으로 부드럽게
+hr {
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--lightgray) 20%,
+    var(--lightgray) 80%,
+    transparent
+  );
+}
+
+// --------------------------------------------
+// 5. 디테일: 선택/스크롤 프로그레스
+// --------------------------------------------
+
+::selection {
+  background: color-mix(in srgb, var(--secondary) 30%, transparent);
+  color: var(--dark);
+}
+
+// 상단 네비게이션 진행 바 강조
+.navigation-progress {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--secondary),
+    var(--tertiary)
+  );
 }
